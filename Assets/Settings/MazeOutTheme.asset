@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568374b4a309a9946857d926fd09412c, type: 3}
+  m_Name: MazeOutTheme
+  m_EditorClassIdentifier: Assembly-CSharp::MazeOut.Gameplay.ThemeConfig
+  gridDot: {fileID: 21300000, guid: 2fb93afb1e74f3f4abcf38858d5233b0, type: 3}
+  arrowHead: {fileID: 21300000, guid: e3b785914c14ea34e941c2210b975193, type: 3}
+  heartFull: {fileID: 21300000, guid: 972b788f36c51e14695b7a5dffd822b1, type: 3}
+  heartEmpty: {fileID: 21300000, guid: 772247f37f84fae4eb307ee6c6011f68, type: 3}
+  timerIcon: {fileID: 21300000, guid: f9f33885781ca74468e43970534f409e, type: 3}
+  uiPanel: {fileID: 21300000, guid: 135e3eacb0f376044a0a20027ce224c2, type: 3}
+  uiButton: {fileID: 21300000, guid: 65976a739e1b23049af2772448ab18cd, type: 3}
+  pixelMaterial: {fileID: 2100000, guid: 84b8003667f4270489402ae100ca9ebe, type: 2}
+  uiFont: {fileID: 0}
+  backgroundColor: {r: 0.9607843, g: 0.92156863, b: 0.8392157, a: 1}
+  dotColor: {r: 1, g: 1, b: 1, a: 1}
+  blockedFlashColor: {r: 1, g: 0.1764706, b: 0.1764706, a: 1}
+  textColor: {r: 0.23137255, g: 0.18431373, b: 0.18431373, a: 1}
+  buttonTextColor: {r: 0.23137255, g: 0.18431373, b: 0.18431373, a: 1}
+  panelTint: {r: 1, g: 1, b: 1, a: 1}
+  buttonTint: {r: 1, g: 1, b: 1, a: 1}
+  highlightButtonTint: {r: 0.72156864, g: 0.8784314, b: 0.7607843, a: 1}
+  overlayColor: {r: 0.12, g: 0.09, b: 0.07, a: 0.6}
+  warningColor: {r: 0.81960785, g: 0.18039216, b: 0.18039216, a: 1}
+  lineWidth: 0.34
+  headWorldSize: 1
+  dotWorldSize: 0.5
+  tapTolerance: 0.8
+  boardPaddingCells: 0.6
+  lineCornerVertices: 3
+  exitStartSpeed: 6
+  exitMaxSpeed: 24
+  exitAcceleration: 70
+  bumpDistance: 0.22
+  bumpDuration: 0.38
+  shakeAmplitude: 0.07
+  shakeFrequency: 45
+  uiPixelsPerUnitMultiplier: 1.5625

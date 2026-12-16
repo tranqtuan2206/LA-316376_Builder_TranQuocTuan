@@ -1,0 +1,86 @@
+{
+  "levelId": 1,
+  "levelName": "First Steps",
+  "gridWidth": 6,
+  "gridHeight": 6,
+  "timeLimitSeconds": 60.0,
+  "maxLives": 3,
+  "arrows": [
+    {
+      "id": "A1",
+      "colorHex": "#1E1E24",
+      "points": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "colorHex": "#E4572E",
+      "points": [
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "colorHex": "#2E86AB",
+      "points": [
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "colorHex": "#3BB273",
+      "points": [
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

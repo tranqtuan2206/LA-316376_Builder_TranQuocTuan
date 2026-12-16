@@ -1,0 +1,64 @@
+# Các thư mục tự động sinh bởi Unity 
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Công cụ Asset Store và plugin hỗ trợ IDE sinh tự động
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# File giải pháp, project và cấu hình IDE cục bộ
+.vs/
+.vscode/
+.idea/
+.consulo/
+.gradle/
+ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# File meta của symbol debug do Unity tự tạo
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# File build, báo cáo lỗi và thông tin hệ thống
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+
+# Thư mục kỹ năng và cấu hình AI Agent cục bộ
+.agents/
+.agent/
+
+/Packages/com.anklebreaker.unity-mcp/
+/Packages/com.anklebreaker.unity-mcp.meta
+# Bỏ qua file lock vì Unity sẽ tự tái tạo từ manifest.json
+/Packages/packages-lock.json
+
+# File rác của hệ điều hành
+.DS_Store
+Thumbs.db
+Desktop.ini
