@@ -20,8 +20,8 @@ namespace MazeOut.Gameplay
     /// </summary>
     public class GameManager : MonoBehaviour
     {
-        public const string ReasonOutOfLives = "Bạng đi dồi";
-        public const string ReasonTimeUp = "Hết giờ roàii";
+        public const string ReasonOutOfLives = "Out of Lives";
+        public const string ReasonTimeUp = "Time Up";
         private const string LastLevelKey = "MazeOut.LastLevelIndex";
 
         [SerializeField] private BoardView boardView;

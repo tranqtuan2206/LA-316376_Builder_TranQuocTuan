@@ -8,6 +8,7 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+/.utmp/
 
 # Công cụ Asset Store và plugin hỗ trợ IDE sinh tự động
 /[Aa]ssets/AssetStoreTools*
@@ -48,6 +49,10 @@ sysinfo.txt
 *.unitypackage
 *.app
 crashlytics-build.properties
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
+*.symbols.zip
+*.stackdump
 
 # Thư mục kỹ năng và cấu hình AI Agent cục bộ
 .agents/
@@ -57,6 +62,18 @@ crashlytics-build.properties
 /Packages/com.anklebreaker.unity-mcp.meta
 # Bỏ qua file lock vì Unity sẽ tự tái tạo từ manifest.json
 /Packages/packages-lock.json
+
+# File bản quyền, chứng chỉ và biến môi trường nhạy cảm
+*.ulf
+*.alf
+*.keystore
+*.jks
+.env
+.env.*
+
+# File sao lưu và file tạm sinh ra khi chỉnh sửa
+*.bak
+*.orig
 
 # File rác của hệ điều hành
 .DS_Store
