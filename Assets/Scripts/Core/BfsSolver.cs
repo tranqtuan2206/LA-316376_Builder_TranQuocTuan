@@ -76,6 +76,61 @@ namespace MazeOut.Core
             return Solve(board.Level, board.RemainingMask, maxStates);
         }
 
+        /// <summary>
+        /// Kiểm tra nhanh O(N^2) xem màn chơi có giải được hay không, KHÔNG chạy BFS (an toàn cho WebGL đơn luồng).
+        /// Dựa vào tính đơn điệu: xóa mũi tên chỉ giải phóng thêm ô, nên mô phỏng xóa theo đợt (SimulateWaves)
+        /// cho kết quả chính xác 100% về khả năng giải và tập mũi tên bị kẹt (deadlocked).
+        /// Không ném ngoại lệ khi vượt quá LevelValidator.MaxArrows (64), mà trả về false kèm thông báo lỗi.
+        /// </summary>
+        public static bool IsSolvable(LevelData level, out List<string> deadlockedArrowIds, out string error)
+        {
+            deadlockedArrowIds = new List<string>();
+            error = null;
+
+            if (level == null)
+            {
+                error = "Level is null.";
+                return false;
+            }
+
+            int n = level.ArrowCount;
+            if (n > LevelValidator.MaxArrows)
+            {
+                error = "Too many arrows (" + n + "), solver supports at most " + LevelValidator.MaxArrows + ".";
+                return false;
+            }
+
+            if (level.gridWidth <= 0 || level.gridHeight <= 0)
+            {
+                error = "Invalid grid size " + level.gridWidth + "x" + level.gridHeight + ".";
+                return false;
+            }
+
+            // Tạo bitmask đầy đủ cho n mũi tên; với n == 64 dùng ulong.MaxValue để tránh tràn phép dịch bit (1UL << 64).
+            ulong full = n >= 64 ? ulong.MaxValue : (1UL << n) - 1UL;
+            ulong[] blockers = BuildBlockerMasks(level);
+
+            List<int> waveOrder;
+            ulong leftover;
+            SimulateWaves(blockers, n, full, out waveOrder, out leftover);
+
+            // Nếu mọi bit đã về 0 thì toàn bộ mũi tên đều thoát được.
+            if (leftover == 0) return true;
+
+            // Các bit còn bật trong leftover chính là nhóm mũi tên chặn nhau thành vòng kẹt.
+            for (int i = 0; i < n; i++)
+            {
+                if ((leftover & (1UL << i)) != 0)
+                {
+                    string id = string.IsNullOrEmpty(level.arrows[i].id) ? "#" + i : level.arrows[i].id;
+                    deadlockedArrowIds.Add(id);
+                }
+            }
+
+            error = "Level is unsolvable. Deadlocked arrows: " + string.Join(", ", deadlockedArrowIds) + ".";
+            return false;
+        }
+
         public static SolveResult Solve(LevelData level, ulong startMask, int maxStates)
         {
             var timer = Stopwatch.StartNew();

@@ -36,6 +36,15 @@ namespace MazeOut.Gameplay
                     if (errors != null) errors.Add(asset.name + ": " + string.Join(" | ", problems));
                     continue;
                 }
+
+                // Kiểm tra nhanh khả năng giải O(N^2) để loại màn có vòng kẹt ngay lúc nạp (không chạy BFS).
+                List<string> deadlockedArrowIds;
+                string solveError;
+                if (!BfsSolver.IsSolvable(level, out deadlockedArrowIds, out solveError))
+                {
+                    if (errors != null) errors.Add(asset.name + ": " + solveError);
+                    continue;
+                }
                 levels.Add(level);
             }
             return levels;
