@@ -18,12 +18,11 @@ Lý do chính em chọn game này cho bài 72 giờ là nó không bị nặng v
 ### 2. Bạn làm được gì, chưa làm được gì?
 
 **Phần em đã làm được:**
-- Hoàn thiện cơ chế chơi chính: chạm vào mũi tên để kiểm tra tia thẳng phía trước (bao gồm cả trường hợp mũi tên tự chặn chính bản thân nó), đường trống thì mũi tên trượt theo đúng thân của nó rồi bay ra ngoài, còn bị chặn thì nhích nhẹ bật lại và mất 1 tim.
-- Có đủ điều kiện thắng, thua khi hết 3 tim hoặc hết giờ, nút chơi lại, menu chọn màn và đồng hồ đếm ngược chỉ bắt đầu chạy từ lúc chạm mũi tên đầu tiên.
-- Tách phần logic `BoardState` khỏi phần animation `ArrowView`, nên khi bấm hợp lệ là ô trên bàn được giải phóng ngay. Nên người chơi bấm liên tiếp nhiều mũi tên vẫn chạy luôn, không bị khựng chờ mũi tên trước bay xong. Camera cũng tự căn khung bàn chơi và dùng được cả chuột lẫn cảm ứng.
-- Tách toàn bộ 5 màn ra file JSON trong `Assets/Resources/Levels/`. Muốn thêm màn 6 chỉ cần thả thêm `level_06.json` vào là game tự nạp và tự hiện nút chọn màn, không cần sửa code.
-- Làm bộ kiểm tra màn gồm `LevelValidator` (bắt lỗi hình học như trùng ô, ngoài lưới, đứt đoạn) và `BfsSolver` (dùng bitmask + BFS kiểm tra giải được hay không, đếm độ sâu chuỗi phụ thuộc). Em có gắn luôn nút **Auto-Solve** trong game để test nhanh.
-- Đã build WebGL khung dọc 9:16 vào thư mục `docs/` để chạy trực tiếp trên trình duyệt.
+- **Cơ chế chính:** Chạm mũi tên thì quét tia thẳng từ đầu mũi tên bao gồm cả trường hợp tự chặn thân. Đường trống thì mũi tên trượt theo thân rồi bay ra. Bị chặn thì bật lại và mất 1 tim. Thua khi hết 3 tim hoặc hết giờ, đồng hồ chạy khi chạm mũi tên đầu tiên. Có nút chơi lại, menu chọn màn, hỗ trợ chuột và cảm ứng.
+- **Điều khiển:** Logic (`BoardState`) tách khỏi animation (`ArrowView`), ô được giải phóng ngay khi chạm hợp lệ nên bấm liên tiếp nhiều mũi tên không bị khựng.
+- **Dữ liệu tách khỏi code:** 5 màn là 5 file JSON trong `Assets/Resources/Levels/`. Thêm `level_06.json` là game tự nạp và hiện nút chọn màn, không cần sửa code.
+- **Công cụ kiểm tra màn:** `LevelValidator` bắt lỗi hình học như trùng ô, ngoài lưới, đứt đoạn. `BfsSolver` mô phỏng theo đợt để biết màn giải được hay không và đo độ sâu chuỗi phụ thuộc, kèm BFS bitmask để dựng thứ tự giải. Nút **Auto-Solve** trong game dùng để test nhanh.
+- **Bản chơi:** Build WebGL khung dọc tỷ lệ 9:16 trong `docs/` để chơi trực tiếp trên trình duyệt.
 
 **Phần em chưa làm được:**
 - Chưa làm các hiệu ứng âm thanh SFX, nhạc nền và hiệu ứng nên cảm giác chơi vẫn hơi tĩnh.
@@ -41,12 +40,12 @@ Lý do chính em chọn game này cho bài 72 giờ là nó không bị nặng v
 | Số mũi tên | 4 | 6 | 9 | 12 | 18 |
 | Tỷ lệ lấp đầy | 36,1% | 59,2% | 76,6% | 87,7% | 87,6% |
 | Tổng số khúc cua | 1 | 5 | 9 | 19 | 29 |
-| Độ sâu phụ thuộc | 2 đợt (`3 → 1`) | 3 đợt (`2 → 2 → 2`) | 5 đợt | 8 đợt | 14 đợt |
+| Độ sâu phụ thuộc | 2 đợt | 3 đợt | 5 đợt | 8 đợt | 14 đợt |
 | Thời gian | 60 giây | 75 giây | 90 giây | 105 giây | 120 giây |
 
-Ở **Màn 1**, bàn 6×6 rất thoáng tỷ lệ mũi tên chỉ phủ 36,1%, có đúng 4 mũi tên và 3 cái trong số đó bấm là ra ngay, chỉ để lại 1 chỗ chặn đơn giản cho người mới nhìn phát hiểu luật liền.
+Ở **Màn 1** rất thoáng tỷ lệ mũi tên chỉ phủ 36,1%, có đúng 4 mũi tên và 3 cái trong số đó bấm là ra ngay, chỉ để lại 1 chỗ chặn đơn giản cho người mới nhìn phát hiểu luật liền.
 
-Sang tới **Màn 5**, lưới nở lên 11×11 với 18 mũi tên nằm sát nhau và có tới 29 khúc cua nên nhìn rối hơn hẳn. Quan trọng hơn là **độ sâu chuỗi phụ thuộc tăng lên 14 đợt**: sau 3 mũi tên mở đầu thì gần như mỗi lượt chỉ gỡ được 1–2 mũi tên tiếp theo theo một chuỗi dài. Nếu người chơi không dò ngược đường chặn từ ngoài vào trong mà bấm thử bừa thì rất dễ mất hết 3 tim.
+Sang tới **Màn 5**, có 18 mũi tên nằm sát nhau và có tới 29 khúc cua nên nhìn rối hơn hẳn. Hơn nữa còn có **độ sâu chuỗi phụ thuộc tăng lên 14 đợt**: sau 3 mũi tên mở đầu thì gần như mỗi lượt chỉ gỡ được 1–2 mũi tên tiếp theo theo một chuỗi dài. Nếu người chơi không dò ngược đường chặn từ ngoài vào trong mà bấm thử bừa thì rất dễ mất hết 3 tim.
 
 Cách em tăng độ khó qua 5 màn:
 1. **Màn 1 (`First Steps`):** Chủ yếu mũi tên ngắn, thẳng để người chơi làm quen luật thoát và hiểu thế nào là bị chặn.
@@ -59,22 +58,10 @@ Cách em tăng độ khó qua 5 màn:
 
 ### 4. Nếu có thêm 1 tuần, bạn làm gì trước tiên?
 
-- **Sửa cảm giác va chạm và thêm âm thanh trước:** Đây là chỗ em thấy cải thiện trải nghiệm rõ nhất cho người chơi. Em sẽ tận dụng luôn `blockerCell` và `blockerArrow` có sẵn trong `BoardState` để mũi tên bị chặn trượt tới sát chỗ va chạm rồi mới bật ngược lại, kèm nháy sáng ngay mũi tên đang chắn. Sau đó gắn thêm tiếng SFX cơ bản như khi bấm liên tiếp, đụng cản, thắng, thua và rung nhẹ lúc mất tim.
-- **Làm tool vẽ màn trực tiếp trong Editor và bộ sinh màn:** Hiện giờ sửa hay thêm màn vẫn phải ngồi chỉnh tọa độ trong file JSON khá tốn công và dễ nhầm. Em muốn làm một cửa sổ Editor cho click vẽ mũi tên trực tiếp trên lưới, hiện luôn kết quả BFS và độ sâu phụ thuộc bên cạnh rồi xuất ra JSON. Xong bước đó sẽ viết thêm thuật toán sinh màn ngược (đặt mũi tên từ cuối về đầu) để tạo nhanh nhiều màn mà chắc chắn giải được.
-- **Thêm nút Hint và mở rộng luật chơi:** Đổi nút Auto-Solve hiện tại hoặc tách thêm nút Hint để chỉ gợi ý 1 mũi tên đi được thay vì giải hộ hết màn. Sau đó thêm dần 1–2 yếu tố mới như ô tường chắn cố định, lưu thời gian nhanh nhất từng màn và hỗ trợ kéo/zoom trên màn hình nhỏ.
+- **Cảm giác va chạm và thêm âm thanh trước:** Đây là chỗ em thấy cải thiện trải nghiệm rõ nhất cho người chơi. Em sẽ tận dụng luôn `blockerCell` và `blockerArrow` có sẵn trong `BoardState` để mũi tên bị chặn trượt tới sát chỗ va chạm rồi mới bật ngược lại, kèm nháy sáng ngay mũi tên đang chắn. Sau đó gắn thêm SFX cho bấm, va chạm, thắng, thua, mất tim.
+- **Tool vẽ màn và sinh màn:** Hiện phải chỉnh tọa độ trong JSON bằng tay, tốn công và dễ nhầm. Em muốn làm một cửa sổ Editor cho click vẽ mũi tên trực tiếp trên lưới, hiện luôn kết quả solver bên cạnh rồi xuất ra JSON. Sau đó sẽ viết thêm thuật toán sinh màn ngược (đặt mũi tên từ cuối về đầu) để tạo nhanh nhiều màn mà chắc chắn giải được.
+- **Nút Hint và mở rộng:** Đổi nút Auto-Solve hiện tại hoặc tách thêm nút Hint để chỉ gợi ý 1 mũi tên đi được thay vì giải hộ hết màn. Sau đó thêm dần 1–2 yếu tố mới như ô tường chắn cố định, lưu thời gian nhanh nhất từng màn và hỗ trợ kéo/zoom trên màn hình nhỏ.
 - **Kiểm thử lại:** Test cảm ứng kỹ hơn trên nhiều máy điện thoại thật và viết thêm bộ unit test cho các phần `Core` để về sau sửa luật không làm hỏng mấy màn cũ.
 
 ---
 
-### 5. Nhật ký dùng AI
-
-| Việc | Công cụ | AI làm gì | Bạn phải sửa gì |
-|--- | :--- | :--- | :--- |
-| Logic lõi & bộ giải BFS (`BoardState`, `LevelValidator`, `BfsSolver`) | Antigravity | Viết logic kiểm tra tia chặn (tính cả tự chặn thân), tách trạng thái bàn khỏi animation và viết bộ giải BFS dùng bitmask. | Kiểm thử trực tiếp luật va chạm và chạy kiểm chứng lại toàn bộ 5 màn bằng công cụ BFS trong Unity Editor. |
-| Gameplay, điều khiển & giao diện (`GameManager`, `ArrowView`, `UILayoutBuilder`, `CameraFitter`) | Antigravity | Dựng luồng thắng/thua, hiệu ứng mũi tên trườn cong, nhận đầu vào chuột/cảm ứng và giao diện tự căn khung. | Tự đổi thông báo thua trong `GameManager.cs` sang tiếng Anh (`"Out of Lives"`, `"Time Up"`) và kiểm thử cảm giác bấm trên WebGL. |
-| Sinh tài nguyên Pixel Art & công cụ Editor (`PixelArtGenerator`, `MazeOutEditorTools`) | Antigravity | Viết script tự sinh sprite pixel art, cấu hình import sắc nét và thêm menu kiểm tra màn chơi trong Editor. | Kiểm tra chất lượng hiển thị tài nguyên thực tế và chỉnh lại danh sách Scene trong Build Profiles (bỏ chọn `SampleScene.unity`). |
-| Thiết kế dữ liệu 5 màn chơi JSON (`level_01.json` – `level_05.json`) | Antigravity | Tạo cấu trúc dữ liệu JSON và dựng 5 màn chơi tăng dần kích thước lưới, số khúc cua và độ sâu phụ thuộc. | Chơi thử trực tiếp và kiểm chứng độ khó, tính giải được của cả 5 màn bằng `Validate All Levels (BFS)` và `Auto-Solve`. |
-| Deploy WebGL lên GitHub Pages | Antigravity | Hướng dẫn quy trình build WebGL và cấu hình deploy lên GitHub Pages. | Từ chối hướng CI/CD GitHub Actions rườm rà mà AI gợi ý ban đầu, chuyển sang tự build cục bộ vào `docs/`, tắt nén WebGL (`Disabled`) và bật GitHub Pages để có link chơi ngay. |
-| Sửa lỗi treo logo Unity & cắt lẹm khung WebGL | Antigravity | Chẩn đoán lỗi treo logo do tiện ích trình duyệt `Urban VPN Proxy`, thêm `errorHandler` lọc lỗi extension và viết CSS co giãn tỷ lệ `9:16` trong `docs/`. | Tự test trên nhiều màn hình (10 inch 2K, 24 inch 2K, laptop 14 inch Full HD) để phát hiện lỗi lẹm khung do Windows Scale 125%/150%, tự đẩy bản sửa và kiểm tra lại trên trình duyệt. |
-| Tạo WebGL Template lâu dài (`Responsive9x16`) | Antigravity | Chuyển `index.html` và `style.css` đã sửa thành template trong `Assets/WebGLTemplates/Responsive9x16/` có biến thay thế `{{{ ... }}}`. | Phát hiện IDE báo lỗi đỏ ở dòng `{{{ JSON.stringify(...) }}}` (bị tự định dạng tách thành `{ { {`), yêu cầu đổi sang chuỗi `"{{{ ... }}}"` rồi tự chọn template `Responsive9x16` trong Project Settings. |
-| Cấu hình `.gitignore` & rà soát Git | Antigravity | Rà soát kho lưu trữ và bổ sung quy tắc chặn tệp tạm Unity 6 (`/.utmp/`), thư mục debug build và tệp nhạy cảm (`*.ulf`, `.env`, ...). | Tự kiểm tra lại danh sách tệp trong commit sau khi chạy `git add .` để đảm bảo không đẩy nhầm tệp rác lên GitHub. |
