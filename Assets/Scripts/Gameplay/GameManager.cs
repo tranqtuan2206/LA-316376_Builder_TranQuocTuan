@@ -16,7 +16,7 @@ namespace MazeOut.Gameplay
 
     /// <summary>
     /// Điều phối vòng chơi: nạp level, luật chạm/thoát, mạng, đồng hồ, thắng/thua, Auto-Solve.
-    /// Luật logic nằm trong BoardState (pure C#); lớp này chỉ nối logic với View và UI.
+    /// Luật logic nằm trong BoardState, lớp này chỉ nối logic với View và UI.
     /// </summary>
     public class GameManager : MonoBehaviour
     {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MazeOut.EditorTools
 {
-    /// <summary>Một ảnh pixel: tên file + mảng màu (hàng dưới cùng trước, đúng quy ước Texture2D).</summary>
+    /// <summary>Một ảnh pixel: tên file + mảng màu.</summary>
     public sealed class PixelImage
     {
         public string fileName;
@@ -13,7 +13,7 @@ namespace MazeOut.EditorTools
     }
 
     /// <summary>
-    /// Vẽ các placeholder pixel art bằng code (không cần file nguồn).
+    /// Vẽ các placeholder pixel art bằng code.
     /// Ảnh dạng "bản đồ ký tự" được viết từ TRÊN xuống DƯỚI cho dễ đọc, rồi lật lại khi đổ vào Texture2D.
     /// </summary>
     public static class PixelArtGenerator

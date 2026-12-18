@@ -5,7 +5,7 @@ namespace MazeOut.UI
 {
     /// <summary>
     /// Giữ vùng an toàn 540x960 luôn nằm trọn trong màn hình:
-    /// màn hẹp hơn 9:16 (điện thoại dài) => match theo chiều rộng; màn rộng hơn (desktop, WebGL ngang) => match theo chiều cao.
+    /// màn hẹp hơn 9:16 => match theo chiều rộng; màn rộng hơn (desktop, WebGL ngang) => match theo chiều cao.
     /// </summary>
     [RequireComponent(typeof(CanvasScaler))]
     public class AdaptiveCanvasScaler : MonoBehaviour

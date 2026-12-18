@@ -2,7 +2,7 @@
 
 | Việc | Công cụ | AI làm gì | Bạn phải sửa gì |
 |--- | :--- | :--- | :--- |
-| Logic lõi và bộ kiểm tra màn `BoardState`, `LevelValidator`, `BfsSolver` | Claude Code | Viết logic quét tia chặn, viết bộ giải BFS dùng bitmask. | Tách trạng thái bàn khỏi animation, kiểm thử trực tiếp cả 5 màn bằng công cụ BFS trong Unity Editor và kiểm tra các tình huống va chạm. |
+| Logic lõi và bộ kiểm tra màn `BoardState`, `LevelValidator`, `BfsSolver` | Claude Code | Viết logic quét tia chặn, tách trạng thái bàn khỏi animation, viết bộ giải BFS dùng bitmask. | Phát hiện lỗi khựng khi test bản demo đầu và quyết định tách trạng thái khỏi animation, kiểm lại trực tiếp cả 5 màn bằng công cụ BFS trong Unity Editor và kiểm tra các tình huống va chạm. |
 | Gameplay, điều khiển & giao diện `GameManager`, `ArrowView`, `UILayoutBuilder`, `CameraFitter` | Antigravity | Dựng luồng thắng/thua, hiệu ứng mũi tên trượt, nhận đầu vào chuột/cảm ứng. | Sửa thông báo thua trong `GameManager.cs` và kiểm thử cảm giác bấm trên WebGL. |
 | Thiết kế dữ liệu 5 màn chơi JSON (`level_01.json` – `level_05.json`) | Antigravity | Tạo cấu trúc dữ liệu JSON và dựng 5 màn chơi tăng dần kích thước lưới, số khúc cua và độ sâu phụ thuộc. | Chơi thử trực tiếp và kiểm chứng độ khó, tính giải được của cả 5 màn bằng `Validate All Levels` và `Auto-Solve`. |
 | Deploy WebGL lên GitHub Pages | Antigravity | Hướng dẫn quy trình build WebGL và cấu hình deploy lên GitHub Pages. | Chọn GitHub Pages làm hosting, từ chối hướng CI/CD GitHub Actions vì quá phức tạp với quy mô hiện tại, chuyển sang tự build cục bộ vào `docs/`, tắt nén WebGL và bật GitHub Pages để có link demo ngay. |

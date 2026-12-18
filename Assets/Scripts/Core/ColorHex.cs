@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace MazeOut.Core
 {
-    /// <summary>Parse màu "#RRGGBB" hoặc "#RRGGBBAA" mà không phụ thuộc UnityEngine.</summary>
+    /// <summary>Parse màu "#RRGGBB" hoặc "#RRGGBBAA".</summary>
     public static class ColorHex
     {
         public static bool TryParse(string hex, out byte r, out byte g, out byte b, out byte a)

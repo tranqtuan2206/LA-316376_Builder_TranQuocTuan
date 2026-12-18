@@ -9,7 +9,7 @@ namespace MazeOut.UI
 {
     /// <summary>
     /// Hiển thị HUD + panel và phát sự kiện khi người chơi bấm nút.
-    /// Không biết gì về luật chơi: GameManager gọi các hàm Set*/Show* và lắng nghe các event.
+    /// GameManager gọi các hàm Set*/Show* và lắng nghe các event.
     /// </summary>
     public class UIManager : MonoBehaviour
     {

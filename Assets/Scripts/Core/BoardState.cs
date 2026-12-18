@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace MazeOut.Core
 {
     /// <summary>
-    /// Trạng thái logic của bàn chơi (không phụ thuộc Unity).
+    /// Trạng thái logic của bàn chơi.
     /// - cells[y * width + x] lưu chỉ số mũi tên đang chiếm ô đó, -1 nếu trống.
-    /// - Khi một mũi tên thoát, các ô của nó được giải phóng NGAY (trước khi animation chạy xong),
+    /// - Khi một mũi tên thoát, các ô của nó được giải phóng ngay,
     ///   nên nhiều mũi tên có thể thoát song song mà không làm hỏng trạng thái.
     /// </summary>
     public sealed class BoardState

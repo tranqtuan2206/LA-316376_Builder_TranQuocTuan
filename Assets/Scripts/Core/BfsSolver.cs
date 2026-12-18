@@ -45,7 +45,7 @@ namespace MazeOut.Core
     /// 2) BFS từ trạng thái hiện tại tới trạng thái 0 (bàn trống), lưu cha để dựng lại thứ tự chạm.
     ///
     /// Ghi chú quan trọng (tính đơn điệu): xóa một mũi tên chỉ làm GIẢI PHÓNG ô, không bao giờ chặn thêm mũi tên khác.
-    /// Do đó mũi tên đã thoát được thì sẽ thoát được mãi => thuật toán tham lam (cứ xóa mũi tên nào thoát được)
+    /// Do đó mũi tên đã thoát được thì sẽ thoát được mãi => thuật toán tham lam 
     /// đã đủ để quyết định giải được hay không, và mọi lời giải đều dài đúng N bước.
     /// BFS vẫn được giữ theo yêu cầu đề bài (và để đếm statesExplored), có trần maxStates để không treo trên WebGL.
     /// Độ phức tạp BFS: O(số trạng thái đạt được * N) thời gian, tệ nhất O(2^N * N).

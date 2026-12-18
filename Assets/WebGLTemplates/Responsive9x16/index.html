@@ -65,8 +65,8 @@
       productName: "{{{ PRODUCT_NAME }}}",
       productVersion: "{{{ PRODUCT_VERSION }}}",
       showBanner: unityShowBanner,
-      errorHandler: function(err, url, line) {
-        // Bỏ qua lỗi phát sinh từ tiện ích mở rộng trình duyệt (như Urban VPN)
+      errorHandler: function (err, url, line) {
+        // Bỏ qua lỗi phát sinh từ tiện ích trình duyệt
         if (url && (url.startsWith("chrome-extension://") || url.startsWith("moz-extension://"))) {
           return true;
         }

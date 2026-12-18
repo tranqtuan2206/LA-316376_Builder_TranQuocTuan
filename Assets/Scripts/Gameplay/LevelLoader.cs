@@ -6,9 +6,8 @@ using UnityEngine;
 namespace MazeOut.Gameplay
 {
     /// <summary>
-    /// Nạp mọi file JSON trong Assets/Resources/Levels/, sắp xếp theo tên file (ordinal).
+    /// Nạp mọi file JSON trong Assets/Resources/Levels/, sắp xếp theo tên file.
     /// Thêm level_06.json là tự có Level 6, không cần sửa code.
-    /// Lưu ý: luôn đặt tên có số 0 đứng trước (level_06, level_10) để thứ tự chữ cái = thứ tự số.
     /// </summary>
     public static class LevelLoader
     {

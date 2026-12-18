@@ -8,7 +8,7 @@ namespace MazeOut.EditorTools
     /// <summary>
     /// Thiết lập import chuẩn cho pixel art: Sprite, Point, Uncompressed, PPU 16, không mipmap.
     /// Được gọi bởi tool sinh placeholder VÀ tự động mỗi khi có PNG mới/ghi đè trong Assets/Art/Placeholders,
-    /// nên khi bạn thả art Aseprite vào, mọi thiết lập được áp lại mà không cần thao tác tay.
+    /// nên khi thả art Aseprite vào, các thiết lập sẽ được áp lại.
     /// </summary>
     public static class PixelArtImportSettings
     {

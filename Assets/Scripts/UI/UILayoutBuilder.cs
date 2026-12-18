@@ -9,8 +9,8 @@ using UnityEngine.InputSystem.UI;
 namespace MazeOut.UI
 {
     /// <summary>
-    /// Dựng toàn bộ UI (Canvas, HUD, các panel) bằng code với UnityEngine.UI + LegacyRuntime.ttf.
-    /// Dùng chung cho Editor tool "Setup Main Scene" (dựng 1 lần rồi lưu scene) và làm phương án dự phòng lúc runtime.
+    /// Dựng toàn bộ UI với UnityEngine.UI + LegacyRuntime.ttf.
+    /// Dùng chung cho Editor tool "Setup Main Scene" và làm phương án dự phòng lúc runtime.
     /// Mọi kích thước tính theo reference resolution 540x960.
     /// </summary>
     public static class UILayoutBuilder

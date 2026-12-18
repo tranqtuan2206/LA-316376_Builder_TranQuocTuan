@@ -39,7 +39,7 @@ namespace MazeOut.EditorTools
             GeneratePlaceholders(true);
         }
 
-        /// <param name="interactive">true: hỏi trước khi ghi đè file đã có (có thể là art của bạn). false: chỉ tạo file còn thiếu.</param>
+        /// <param name="interactive">true: hỏi trước khi ghi đè file đã có. false: chỉ tạo file còn thiếu.</param>
         private static bool GeneratePlaceholders(bool interactive)
         {
             EnsureFolder(ArtFolder);

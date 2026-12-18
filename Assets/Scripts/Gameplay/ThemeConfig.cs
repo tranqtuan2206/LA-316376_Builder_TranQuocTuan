@@ -3,8 +3,8 @@ using UnityEngine;
 namespace MazeOut.Gameplay
 {
     /// <summary>
-    /// Toàn bộ tham chiếu art + thông số hình ảnh nằm ở đây.
-    /// Muốn thay art: ghi đè file PNG trong Assets/Art/Placeholders (giữ nguyên tên) -> GUID không đổi -> không cần sửa code.
+    /// Toàn bộ tham chiếu art và thông số hình ảnh nằm ở đây.
+    /// Để thay art: ghi đè file PNG trong Assets/Art/Placeholders -> GUID không đổi -> không cần sửa code.
     /// </summary>
     [CreateAssetMenu(fileName = "MazeOutTheme", menuName = "MazeOut/Theme Config")]
     public class ThemeConfig : ScriptableObject

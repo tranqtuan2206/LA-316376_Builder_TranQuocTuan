@@ -65,3 +65,5 @@ Cách em tăng độ khó qua 5 màn:
 
 ---
 
+- **AI log:** [AI_Log.md](AI_Log.md)
+- **Link chơi thử:** https://drive.google.com/drive/u/1/folders/1Y8XYS-We34MqhqnMI1CNagn3XBRNSJo6
