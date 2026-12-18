@@ -2,8 +2,10 @@
 
 Đây là bản em dựng lại cơ chế chính của game **Maze Out! – Tap Puzzle** bằng Unity (WebGL), gồm 5 màn chơi tăng dần độ khó, dữ liệu màn tách ra JSON và có sẵn bộ solver BFS để kiểm tra xem màn có giải được không.
 
-- **Link chơi thử:** https://tranqtuan2206.github.io/LA-316376_Builder_TranQuocTuan/
 - **Engine:** Unity 
+- **Link chơi thử:** https://tranqtuan2206.github.io/LA-316376_Builder_TranQuocTuan/
+- **AI log:** [AI_Log.md](AI_Log.md)
+- **Video demo:** https://drive.google.com/drive/u/1/folders/1Y8XYS-We34MqhqnMI1CNagn3XBRNSJo6
 
 ---
 
@@ -64,6 +66,3 @@ Cách em tăng độ khó qua 5 màn:
 - **Kiểm thử lại:** Test cảm ứng kỹ hơn trên nhiều máy điện thoại thật và viết thêm bộ unit test cho các phần `Core` để về sau sửa luật không làm hỏng mấy màn cũ.
 
 ---
-
-- **AI log:** [AI_Log.md](AI_Log.md)
-- **Link chơi thử:** https://drive.google.com/drive/u/1/folders/1Y8XYS-We34MqhqnMI1CNagn3XBRNSJo6
